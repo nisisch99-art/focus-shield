@@ -1,0 +1,2 @@
+# focus-shield
+block ads 
