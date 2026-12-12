@@ -1,0 +1,94 @@
+/* FocusShield — Zero-flicker CSS rules applied at document_start */
+
+/* Always hide static YouTube display ad slots & promoted cards */
+html.fs-ads-enabled ytd-ad-slot-renderer,
+html.fs-ads-enabled ytd-banner-promo-renderer,
+html.fs-ads-enabled ytd-statement-banner-renderer,
+html.fs-ads-enabled #masthead-ad,
+html.fs-ads-enabled #player-ads,
+html.fs-ads-enabled .ytd-promoted-sparkles-web-renderer,
+html.fs-ads-enabled .ytd-display-ad-renderer,
+html.fs-ads-enabled .ytp-ad-overlay-container,
+html.fs-ads-enabled ytd-merch-shelf-renderer {
+  display: none !important;
+}
+
+/* Hide YouTube Shorts everywhere */
+html.fs-yt-hide-shorts ytd-reel-shelf-renderer,
+html.fs-yt-hide-shorts ytd-rich-shelf-renderer[is-shorts],
+html.fs-yt-hide-shorts ytm-reel-shelf-renderer,
+html.fs-yt-hide-shorts ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html.fs-yt-hide-shorts ytd-guide-entry-renderer a[title="Shorts"],
+html.fs-yt-hide-shorts a[href^="/shorts"],
+html.fs-yt-hide-shorts yt-tab-shape[tab-title="Shorts"] {
+  display: none !important;
+}
+
+/* Hide YouTube Home Feed (keeps search bar + top nav intact) */
+html.fs-yt-hide-home ytd-browse[page-subtype="home"] #contents.ytd-rich-grid-renderer,
+html.fs-yt-hide-home ytd-browse[page-subtype="home"] ytd-feed-filter-chip-bar-renderer {
+  display: none !important;
+}
+
+/* Hide YouTube Watch Sidebar ("Up Next") & Endscreen cards */
+html.fs-yt-hide-sidebar #related,
+html.fs-yt-hide-sidebar ytd-watch-next-secondary-results-renderer,
+html.fs-yt-hide-sidebar .ytp-endscreen-content,
+html.fs-yt-hide-sidebar .ytp-ce-element {
+  display: none !important;
+}
+
+html.fs-yt-hide-sidebar ytd-watch-flexy #primary {
+  max-width: 1080px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Hide YouTube Comments */
+html.fs-yt-hide-comments #comments,
+html.fs-yt-hide-comments ytd-comments {
+  display: none !important;
+}
+
+/* Social Feed Shields (Instagram, X/Twitter, Reddit) */
+html.fs-social-hide-feeds a[href="/reels/"],
+html.fs-social-hide-feeds a[href="/explore/"],
+html.fs-social-hide-feeds div[aria-label="Timeline: Trending now"],
+html.fs-social-hide-feeds div[data-testid="sidebarColumn"] section[aria-labelledby] {
+  display: none !important;
+}
+
+html.fs-social-hide-feeds shreddit-feed,
+html.fs-social-hide-feeds div[data-testid="primaryColumn"] section > div[aria-label^="Timeline: Your Home"] {
+  opacity: 0.04 !important;
+  pointer-events: none !important;
+  filter: blur(8px) !important;
+}
+
+/* Injected calm FocusShield banner on YouTube Home */
+#focusshield-home-banner {
+  max-width: 620px;
+  margin: 64px auto 24px auto;
+  padding: 28px 32px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #111827 0%, #1e1b4b 100%);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #f9fafb;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+#focusshield-home-banner h2 {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #34d399;
+}
+
+#focusshield-home-banner p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #d1d5db;
+}

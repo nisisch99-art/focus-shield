@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusShield — Study Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px 20px 60px 20px;
+      }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        width: 38px;
+        height: 38px;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 22px;
+      }
+      .brand small {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .nav-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .tab-btn {
+        background: var(--surface);
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 16px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .tab-btn.active {
+        background: var(--indigo-soft);
+        color: #ffffff;
+        border-color: var(--indigo);
+      }
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+      .stat-card {
+        padding: 18px;
+      }
+      .stat-big {
+        font-size: 28px;
+        font-weight: 800;
+        color: #34d399;
+      }
+      .stat-desc {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      .input-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .text-input {
+        flex: 1;
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 13px;
+      }
+      .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 12px;
+      }
+      .chip button {
+        background: none;
+        border: none;
+        color: #fca5a5;
+        cursor: pointer;
+        font-weight: 700;
+        padding: 0;
+      }
+      .player-layout {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 820px) {
+        .player-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .video-frame-wrap {
+        position: relative;
+        width: 100%;
+        padding-top: 56.25%;
+        background: #020617;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+      }
+      .video-frame-wrap iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .video-placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      textarea.notes-area {
+        width: 100%;
+        min-height: 220px;
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        font-family: inherit;
+        font-size: 13px;
+        resize: vertical;
+        margin-bottom: 10px;
+      }
+      .note-item {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-top: 8px;
+        font-size: 12px;
+      }
+      .note-meta {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 11px;
+        margin-bottom: 4px;
+      }
+      .preset-cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="brand">
+        <img src="../../icons/icon128.png" alt="FocusShield" />
+        <div>
+          <h1>FocusShield Study Hub</h1>
+          <small>100% local, zero-login ad &amp; distraction shield for students</small>
+        </div>
+      </div>
+      <span id="hub-status-pill" class="pill idle">Shield Ready</span>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" data-tab="overview">Overview &amp; Presets</button>
+      <button class="tab-btn" data-tab="player">Distraction-Free Lecture Player</button>
+      <button class="tab-btn" data-tab="rules">Blocked &amp; Allowed Sites</button>
+      <button class="tab-btn" data-tab="privacy">Privacy &amp; Support</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section id="tab-overview" class="panel active">
+      <div class="grid-4">
+        <div class="card stat-card">
+          <div id="ov-today" class="stat-big">0m</div>
+          <div class="stat-desc">Focused Minutes Today</div>
+        </div>
+        <div class="card stat-card">
+          <div id="ov-total" class="stat-big">0m</div>
+          <div class="stat-desc">Lifetime Focus Minutes</div>
+        </div>
+        <div class="card stat-card">
+          <div id="ov-streak" class="stat-big">0d</div>
+          <div class="stat-desc">Daily Study Streak</div>
+        </div>
+        <div class="card stat-card">
+          <div id="ov-blocks" class="stat-big">0</div>
+          <div class="stat-desc">Distractions &amp; Clutter Stopped</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top: 0">1-Click Study Presets</h3>
+          <p style="font-size: 13px; color: var(--muted)">
+            Switch how strict FocusShield is without hunting through menus.
+          </p>
+          <div class="preset-cards">
+            <button id="preset-exam" class="btn btn-primary">Deep Exam Mode</button>
+            <button id="preset-lecture" class="btn btn-secondary">Lecture Mode</button>
+            <button id="preset-light" class="btn btn-secondary">Light Shield</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0">Fine-Tune Shields</h3>
+          <div class="toggle-row">
+            <div>
+              <span class="toggle-label">Auto-Lock Feeds During Study Timer</span>
+              <span class="toggle-sub">Hides YouTube Home, Up Next &amp; social feeds during focus</span>
+            </div>
+            <label class="switch">
+              <input id="set-exam-lock" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <span class="toggle-label">Hide YouTube Comments</span>
+              <span class="toggle-sub">Avoid comment-section rabbit holes</span>
+            </div>
+            <label class="switch">
+              <input id="set-comments" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <span class="toggle-label">Clean Web Popups &amp; Cookie Banners</span>
+              <span class="toggle-sub">Unclutters articles &amp; restores page scroll</span>
+            </div>
+            <label class="switch">
+              <input id="set-clean" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LECTURE PLAYER -->
+    <section id="tab-player" class="panel">
+      <div class="card" style="margin-bottom: 16px">
+        <div class="input-row" style="margin-bottom: 0">
+          <input
+            id="yt-url-input"
+            class="text-input"
+            type="text"
+            placeholder="Paste any YouTube video or playlist link (e.g. https://www.youtube.com/watch?v=...)"
+          />
+          <button id="load-video-btn" class="btn btn-primary">Load Clean Lecture</button>
+        </div>
+      </div>
+
+      <div class="player-layout">
+        <div class="card">
+          <div class="video-frame-wrap">
+            <div id="video-placeholder" class="video-placeholder">
+              Paste a YouTube lecture or playlist link above to watch with zero Shorts, zero comments, and zero sidebar traps.
+            </div>
+            <iframe
+              id="lecture-iframe"
+              style="display: none"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0; font-size: 15px">Quick Lecture Notes (Saved Locally)</h3>
+          <textarea
+            id="note-input"
+            class="notes-area"
+            placeholder="Write key formulas, definitions, or timestamps while watching..."
+          ></textarea>
+          <button id="save-note-btn" class="btn btn-primary" style="width: 100%">Save Note</button>
+          <div id="notes-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCKED & ALLOWED SITES -->
+    <section id="tab-rules" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top: 0">Blocked Sites (During Study Mode)</h3>
+          <div class="input-row">
+            <input id="add-block-input" class="text-input" type="text" placeholder="e.g. netflix.com" />
+            <button id="add-block-btn" class="btn btn-primary">Block</button>
+          </div>
+          <div id="blocked-list" class="chip-list"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0">Always-Allowed Study Sites</h3>
+          <div class="input-row">
+            <input id="add-allow-input" class="text-input" type="text" placeholder="e.g. khanacademy.org" />
+            <button id="add-allow-btn" class="btn btn-secondary">Allow</button>
+          </div>
+          <div id="allowed-list" class="chip-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY & SUPPORT -->
+    <section id="tab-privacy" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top: 0">100% Private by Design</h3>
+          <p style="font-size: 13px; color: var(--muted)">
+            FocusShield stores your timer, notes, and blocklists strictly inside your browser's local storage. No account, no analytics, and no browsing history ever leave your computer.
+          </p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px">
+            <button id="export-btn" class="btn btn-secondary">Export Settings JSON</button>
+            <button id="reset-stats-btn" class="btn btn-danger">Reset Stats</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0">Community &amp; Donations</h3>
+          <p style="font-size: 13px; color: var(--muted)">
+            Keep FocusShield free for students! Add your own Buy Me a Coffee, UPI, or GitHub Sponsors link below when sharing this extension.
+          </p>
+          <div class="input-row">
+            <input
+              id="donate-url-input"
+              class="text-input"
+              type="url"
+              placeholder="https://buymeacoffee.com/yourname"
+            />
+            <button id="save-donate-btn" class="btn btn-primary">Save</button>
+          </div>
+          <a
+            id="donate-link-preview"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="display: none; font-size: 13px; color: #34d399; font-weight: 600"
+          >
+            Support FocusShield &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <script src="../shared/config.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

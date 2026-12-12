@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FocusShield</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        width: 368px;
+        padding: 14px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .brand img {
+        width: 26px;
+        height: 26px;
+      }
+      .brand-title {
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .timer-box {
+        text-align: center;
+        margin-bottom: 12px;
+        background: linear-gradient(145deg, #111827, #162038);
+      }
+      .timer-display {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin: 4px 0 10px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .preset-row {
+        display: flex;
+        gap: 6px;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+      .preset-btn {
+        background: var(--surface-2);
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 5px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .preset-btn.active {
+        color: #ffffff;
+        border-color: var(--emerald);
+        background: var(--emerald-soft);
+      }
+      .custom-min {
+        width: 58px;
+        background: var(--surface-2);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 4px 7px;
+        font-size: 12px;
+        text-align: center;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .stat-mini {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 6px;
+        text-align: center;
+      }
+      .stat-num {
+        font-size: 16px;
+        font-weight: 700;
+        color: #34d399;
+      }
+      .stat-lbl {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .actions-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .actions-row .btn {
+        flex: 1;
+      }
+      .notice {
+        margin-top: 8px;
+        font-size: 11px;
+        color: #fbbf24;
+        text-align: center;
+        min-height: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="FocusShield" />
+        <div>
+          <div class="brand-title">FocusShield</div>
+        </div>
+      </div>
+      <span id="status-pill" class="pill idle">Shield Ready</span>
+    </div>
+
+    <div class="card timer-box">
+      <div style="font-size: 12px; color: var(--muted)">Study Mode &amp; Site Lock</div>
+      <div id="timer-display" class="timer-display">25:00</div>
+
+      <div id="preset-row" class="preset-row">
+        <button class="preset-btn active" data-mins="25">25m</button>
+        <button class="preset-btn" data-mins="50">50m</button>
+        <button class="preset-btn" data-mins="90">90m</button>
+        <input id="custom-mins" class="custom-min" type="number" min="1" max="240" value="25" title="Custom minutes" />
+      </div>
+
+      <button id="study-toggle-btn" class="btn btn-primary" style="width: 100%">
+        Start Study Session
+      </button>
+    </div>
+
+    <div class="card">
+      <div class="toggle-row">
+        <div>
+          <span class="toggle-label">Block Web Ads &amp; Trackers</span>
+          <span class="toggle-sub">Fast network shield, zero tracking</span>
+        </div>
+        <label class="switch">
+          <input id="opt-ads" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <span class="toggle-label">Block YouTube Shorts</span>
+          <span class="toggle-sub">Hides Shorts shelf, tab &amp; reels</span>
+        </div>
+        <label class="switch">
+          <input id="opt-shorts" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <span class="toggle-label">Hide YouTube "Up Next"</span>
+          <span class="toggle-sub">Removes recommendation sidebar</span>
+        </div>
+        <label class="switch">
+          <input id="opt-sidebar" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div>
+          <span class="toggle-label">Hide YouTube Home Feed</span>
+          <span class="toggle-sub">Keep Search bar, hide algorithm</span>
+        </div>
+        <label class="switch">
+          <input id="opt-home" type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-mini">
+        <div id="stat-mins" class="stat-num">0m</div>
+        <div class="stat-lbl">Focused Today</div>
+      </div>
+      <div class="stat-mini">
+        <div id="stat-blocks" class="stat-num">0</div>
+        <div class="stat-lbl">Blocks</div>
+      </div>
+      <div class="stat-mini">
+        <div id="stat-streak" class="stat-num">0d</div>
+        <div class="stat-lbl">Streak</div>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button id="reader-btn" class="btn btn-secondary">Clean Reader</button>
+      <button id="hub-btn" class="btn btn-secondary">Open Study Hub</button>
+    </div>
+
+    <div id="notice" class="notice"></div>
+
+    <script src="../shared/config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

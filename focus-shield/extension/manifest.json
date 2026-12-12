@@ -1,0 +1,88 @@
+{
+  "manifest_version": 3,
+  "name": "FocusShield — Study & Ad Blocker",
+  "short_name": "FocusShield",
+  "version": "1.0.0",
+  "description": "Free, zero-login study shield: blocks web ads & trackers, hides YouTube Shorts & social feeds, and locks distracting sites during focus sessions.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/pages/popup.html",
+    "default_title": "FocusShield — Study & Ad Blocker",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service_worker.js"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "declarativeNetRequest",
+    "tabs",
+    "activeTab",
+    "scripting"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads_trackers",
+        "enabled": true,
+        "path": "rules/ads_trackers.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.reddit.com/*"
+      ],
+      "js": [
+        "src/shared/config.js",
+        "src/content/social_shield.js"
+      ],
+      "css": [
+        "src/content/social_shield.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "exclude_matches": [
+        "*://*.youtube.com/*",
+        "*://*.instagram.com/*",
+        "*://*.x.com/*",
+        "*://*.twitter.com/*",
+        "*://*.reddit.com/*"
+      ],
+      "js": [
+        "src/content/web_cleaner.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/pages/blocked.html",
+        "src/pages/blocked.js",
+        "src/pages/styles.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
